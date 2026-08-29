@@ -43,7 +43,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 15px 8%;
-            background: rgba(15, 14, 14, 0.9);
+            background: rgba(15, 14, 14, 0.95);
             backdrop-filter: blur(12px);
             z-index: 1000;
             border-bottom: 1px solid rgba(212, 175, 55, 0.2);
@@ -95,7 +95,23 @@
             box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
         }
 
-                /* Hero Section Dinámica */
+        .btn-instagram-nav {
+            background: linear-gradient(45deg, #405de6, #833ab4, #fd1d1d, #fcb045);
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-instagram-nav:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(253, 29, 29, 0.4);
+        }
+
+        /* Hero Section Dinámica */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -158,7 +174,7 @@
             border-radius: 20px;
             border: 2px solid rgba(212, 175, 55, 0.3);
             box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-            background-color: #1a1818; /* Fondo de respaldo por si tarda en cargar */
+            background-color: #1a1818;
         }
 
         .profile-signature {
@@ -300,89 +316,63 @@
             border-top: 1px solid rgba(255,255,255,0.05);
         }
 
-        @media (max-width: 900px) {
+        /* RESPONSIVE PARA CELULARES */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 150px !important;
+            }
+
+            header {
+                flex-wrap: wrap !important;
+                justify-content: center !important;
+                gap: 8px !important;
+                padding: 10px !important;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px !important;
+            }
+
+            nav a {
+                font-size: 11px !important;
+                padding: 5px 8px !important;
+            }
+
             .hero {
                 flex-direction: column;
                 text-align: center;
-                padding-top: 100px;
+                padding-top: 20px !important;
             }
+
             .hero-text {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
             }
+
+            .hero-text h1 {
+                font-size: 32px !important;
+            }
+
             .hero-profile-img {
                 width: 260px;
                 height: 340px;
             }
-            .btn-instagram-nav {
-            background: linear-gradient(45deg, #405de6, #833ab4, #fd1d1d, #fcb045);
-            color: white !important;
-            padding: 10px 20px;
-            border-radius: 30px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
 
-        .btn-instagram-nav:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 15px rgba(253, 29, 29, 0.4);
-        }
-        }
-        /* Ajustes para celulares */
-        @media (max-width: 768px) {
-        /* Reduce el espacio entre los elementos de la barra superior */
-            header, .nav, .navbar {
-            gap: 6px !important;
-            padding: 9px !important;
-        }
-  
-        /* Achica un poquito el texto del menú y el botón para que entren todos */
-            .nav a, .navbar a, header a {
-            font-size: 10px !important;
-            padding: 6px 10px !important;
-        }
-        @media (max-width: 768px) {
-        /* Hace que la barra superior permita que los elementos bajen de línea si no entran */
-            header, .nav, .navbar {
-            flex-wrap: wrap !important;
-            justify-content: center !important;
-            gap: 5px !important;
-            }
-        }
-        /* 1. Soluciona que la barra superior tape el texto principal en celulares */
-            body {
-            padding-top: 90px; /* Empuja todo el contenido hacia abajo para que la barra fija no lo tape */
-        }
-
-            header, .navbar, .nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            background-color: #0b0b0b; /* Asegura fondo para que no sea transparente */
-        }
-
-        /* 2. Soluciona que los boxes se acomoden en columna única en celulares y se vea el cuarto */
-        @media (max-width: 768px) {
-        /* Si usas Grid para las tarjetas */
-            .services-grid, .cartilla-grid, .cards-container {
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: center !important;
-            width: 100% !important;
+            .services-grid {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                width: 100% !important;
             }
 
-        /* Asegura que cada tarjeta o box ocupe bien el ancho en el celular y no se corte */
-            .service-card, .card, .box {
-            width: 90% !important;
-            max-width: 350px !important;
-            margin-bottom: 20px !important;
+            .service-box {
+                width: 90% !important;
+                max-width: 350px !important;
+                margin-bottom: 20px !important;
             }
-        }
         }
     </style>
 </head>
