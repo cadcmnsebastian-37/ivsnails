@@ -352,6 +352,37 @@
             gap: 5px !important;
             }
         }
+        /* 1. Soluciona que la barra superior tape el texto principal en celulares */
+            body {
+            padding-top: 90px; /* Empuja todo el contenido hacia abajo para que la barra fija no lo tape */
+        }
+
+            header, .navbar, .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: #0b0b0b; /* Asegura fondo para que no sea transparente */
+        }
+
+        /* 2. Soluciona que los boxes se acomoden en columna única en celulares y se vea el cuarto */
+        @media (max-width: 768px) {
+        /* Si usas Grid para las tarjetas */
+            .services-grid, .cartilla-grid, .cards-container {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            width: 100% !important;
+            }
+
+        /* Asegura que cada tarjeta o box ocupe bien el ancho en el celular y no se corte */
+            .service-card, .card, .box {
+            width: 90% !important;
+            max-width: 350px !important;
+            margin-bottom: 20px !important;
+            }
+        }
         }
     </style>
 </head>
