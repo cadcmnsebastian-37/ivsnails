@@ -344,6 +344,14 @@
     font-size: 13px !important;
     padding: 6px 10px !important;
   }
+  @media (max-width: 768px) {
+  /* Hace que la barra superior permita que los elementos bajen de línea si no entran */
+  header, .nav, .navbar {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 10px !important;
+  }
+}
 }
     </style>
 </head>
